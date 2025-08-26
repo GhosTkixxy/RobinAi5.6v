@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robin GGT | Next-Gen Interface</title>
+    <style>
+        /* Cosmic CSS with Particle Effects and Advanced Animations */
+        :root {
+            --primary: #8A2BE2;
+            --secondary: #00F5FF;
+            --accent: #FF10F0;
+            --dark: #0F0523;
+            --light: #F0F8FF;
+            --neural: #00FF9D;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease-out;
+        }
+        
+        .splash-logo {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(138, 43, 226, 0.7);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .splash-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            border-radius: 3px;
+        }
+        
+        .splash-loader {
+            width: 80px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .splash-progress {
+            position: absolute;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            animation: loading 2.5s ease-in-out forwards;
+        }
+        
+        @keyframes loading {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        .splash-tagline {
+            margin-top: 2rem;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            text-align: center;
+            max-width: 500px;
+        }
+        
+        /* Particle background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.5;
+        }
+        
+        .particle {
+            position: absolute;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            animation: floatParticle linear infinite;
+        }
+        
+        @keyframes floatParticle {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(20vw); opacity: 0; }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            border-radius: 3px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+        
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+        }
+        
+        .ai-interface {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+            height: 75vh;
+        }
+        
+        .sidebar {
+            background: rgba(15, 5, 35, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.1) 0%, transparent 70%);
+            animation: rotate 60s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .ai-avatar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .ai-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 0 50px rgba(138, 43, 226, 0.5);
+            animation: float 8s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .ai-avatar::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0.4),
+                rgba(255, 255, 255, 0)
+            );
+            transform: rotate(30deg);
+            animation: shine 5s infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        @keyframes shine {
+            to {
+                transform: translateX(100%) translateY(100%) rotate(30deg);
+            }
+        }
+        
+        .ai-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--neural);
+            box-shadow: 0 0 10px var(--neural);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .neural-activity {
+            width: 100%;
+            height: 120px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .neural-path {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, transparent 49%, var(--neural) 50%, transparent 51%),
+                linear-gradient(90deg, transparent 49%, var(--neural) 50%, transparent 51%);
+            background-size: 50px 50px;
+            opacity: 0.1;
+        }
+        
+        .neural-node {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--neural);
+            box-shadow: 0 0 10px var(--neural);
+            animation: neuralPulse 3s infinite;
+        }
+        
+        @keyframes neuralPulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.5); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+        
+        .ai-capabilities {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .capability-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .capability-card:hover {
+            background: rgba(138, 43, 226, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.2);
+        }
+        
+        .capability-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            transition: all 0.5s ease;
+        }
+        
+        .capability-card:hover::before {
+            left: 100%;
+        }
+        
+        .capability-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .capability-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        
+        .capability-desc {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            background: rgba(15, 5, 35, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(138, 43, 226, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .chat-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+        
+        .chat-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(138, 43, 226, 0.2);
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-btn:hover {
+            background: rgba(138, 43, 226, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .chat-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--dark);
+        }
+        
+        .chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .chat-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .chat-container::-webkit-scrollbar-thumb {
+            background-color: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .message {
+            margin-bottom: 1.5rem;
+            max-width: 80%;
+            position: relative;
+            animation: fadeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .user-message {
+            margin-left: auto;
+        }
+        
+        .ai-message {
+            margin-right: auto;
+        }
+        
+        .message-content {
+            padding: 1.2rem 1.5rem;
+            border-radius: 18px;
+            position: relative;
+            line-height: 1.5;
+        }
+        
+        .user-message .message-content {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .ai-message .message-content {
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom-left-radius: 5px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 0.3rem;
+            text-align: right;
+        }
+        
+        .ai-message .message-time {
+            text-align: left;
+        }
+        
+        .typing-indicator {
+            display: inline-flex;
+            padding: 0.8rem 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            margin-bottom: 1.5rem;
+            border-bottom-left-radius: 5px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            margin-right: 6px;
+            animation: typingAnimation 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes typingAnimation {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
+            30% { transform: translateY(-5px); opacity: 1; }
+        }
+        
+        .input-area {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(138, 43, 226, 0.2);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .input-container {
+            flex-grow: 1;
+            position: relative;
+        }
+        
+        .user-input {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            padding-right: 3.5rem;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .user-input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+        
+        .input-actions {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .input-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .input-btn:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .send-btn {
+            padding: 1.2rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .send-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.6);
+        }
+        
+        .send-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Code block styling */
+        .code-block {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 0.8rem;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            position: relative;
+            border-left: 3px solid var(--neural);
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        .copy-code {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 4px;
+            padding: 0.2rem 0.5rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .copy-code:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Knowledge graph visualization */
+        .knowledge-graph {
+            width: 100%;
+            height: 200px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .graph-node {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            box-shadow: 0 0 10px var(--secondary);
+            animation: graphPulse 4s infinite;
+        }
+        
+        .graph-connection {
+            position: absolute;
+            background-color: rgba(0, 245, 255, 0.2);
+            transform-origin: 0 0;
+        }
+        
+        @keyframes graphPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .ai-interface {
+                grid-template-columns: 300px 1fr;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .ai-interface {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            .message {
+                max-width: 90%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            .nav-btn span {
+                display: none;
+            }
+            
+            .input-area {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .send-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Special effects */
+        .special-effect {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: fadeOut 1s forwards;
+        }
+        
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateY(-20px); }
+        }
+        
+        /* Settings panel */
+        .settings-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: rgba(15, 5, 35, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            z-index: 1000;
+            transition: right 0.4s ease-in-out;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+        
+        .settings-panel.active {
+            right: 0;
+        }
+        
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(138, 43, 226, 0.3);
+        }
+        
+        .settings-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .close-settings {
+            background: rgba(138, 43, 226, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .close-settings:hover {
+            background: rgba(138, 43, 226, 0.4);
+            transform: rotate(90deg);
+        }
+        
+        .settings-section {
+            margin-bottom: 2rem;
+        }
+        
+        .settings-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: var(--secondary);
+        }
+        
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .setting-label {
+            font-size: 0.9rem;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        .api-key-input {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            color: white;
+            margin-top: 0.5rem;
+        }
+        
+        .save-settings {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            width: 100%;
+        }
+        
+        .save-settings:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        /* Overlay for settings */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: rgba(15, 5, 35, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            border-left: 4px solid var(--neural);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast-message {
+            font-size: 0.9rem;
+        }
+        
+        /* Theme selector */
+        .theme-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .theme-option {
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .theme-option.active {
+            border-color: white;
+        }
+        
+        .theme-option:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Dark overlay for splash screen */
+        .splash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark);
+            z-index: 9998;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splash-screen">
+        <div class="splash-logo">Robin Ψ</div>
+        <div class="splash-loader">
+            <div class="splash-progress"></div>
+        </div>
+        <div class="splash-tagline">Initializing neural networks and preparing your AI experience...</div>
+    </div>
+    
+    <!-- Particle background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settings-panel">
+        <div class="settings-header">
+            <div class="settings-title">AI Settings</div>
+            <button class="close-settings" id="close-settings">✕</button>
+        </div>
+        
+        <div class="settings-section">
+            <h3>Appearance</h3>
+            <div class="setting-item">
+                <div class="setting-label">Dark Mode</div>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            
+            <div class="setting-item">
+                <div class="setting-label">Theme</div>
+            </div>
+            <div class="theme-options">
+                <div class="theme-option active" style="background: linear-gradient(135deg, #8A2BE2, #FF10F0);" data-theme="default"></div>
+                <div class="theme-option" style="background: linear-gradient(135deg, #00B4DB, #0083B0);" data-theme="blue"></div>
+                <div class="theme-option" style="background: linear-gradient(135deg, #11998e, #38ef7d);" data-theme="green"></div>
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <h3>AI Configuration</h3>
+            <div class="setting-item">
+                <div class="setting-label">Response Length</div>
+                <select class="api-key-input">
+                    <option>Short</option>
+                    <option selected>Medium</option>
+                    <option>Long</option>
+                </select>
+            </div>
+            
+            <div class="setting-item">
+                <div class="setting-label">Creativity Level</div>
+                <select class="api-key-input">
+                    <option>Low (Focused)</option>
+                    <option selected>Medium (Balanced)</option>
+                    <option>High (Creative)</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <h3>API Integration</h3>
+            <div class="setting-item">
+                <div class="setting-label">OpenAI API Key</div>
+            </div>
+            <input type="password" class="api-key-input" placeholder="sk-...">
+            
+            <div class="setting-item">
+                <div class="setting-label">Google Gemini API Key</div>
+            </div>
+            <input type="password" class="api-key-input" placeholder="AIza...">
+            
+            <button class="save-settings">Save API Keys</button>
+        </div>
+        
+        <div class="settings-section">
+            <h3>Privacy & Data</h3>
+            <div class="setting-item">
+                <div class="setting-label">Save Chat History</div>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            
+            <div class="setting-item">
+                <div class="setting-label">Allow Learning from Interactions</div>
+                <label class="toggle-switch">
+                    <input type="checkbox">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+    <!-- Overlay for settings -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Toast notification -->
+    <div class="toast" id="toast">
+        <div class="toast-message" id="toast-message">Settings saved successfully!</div>
+    </div>
+    
+    <div class="container" id="main-container">
+        <header>
+            <div class="logo">Robin </div>
+            <div class="nav-buttons">
+                <button class="nav-btn active">
+                    <span>💬</span>
+                    <span>Chat</span>
+                </button>
+                <button class="nav-btn" id="knowledge-btn">
+                    <span>🧠</span>
+                    <span>Knowledge</span>
+                </button>
+                <button class="nav-btn" id="settings-btn">
+                    <span>⚙️</span>
+                    <span>Settings</span>
+                </button>
+            </div>
+        </header>
+        
+        <div class="ai-interface">
+            <div class="sidebar">
+                <div class="ai-avatar-container">
+                    <div class="ai-avatar">Ψ</div>
+                    <div class="ai-status">
+                        <div class="status-indicator"></div>
+                        <span>Neural Network Active</span>
+                    </div>
+                    <div class="ai-name">NeuroGen v4.2</div>
+                </div>
+                
+                <div class="neural-activity">
+                    <div class="neural-path"></div>
+                    <!-- Neural nodes will be added by JavaScript -->
+                </div>
+                
+                <h3>Core Capabilities</h3>
+                <div class="ai-capabilities">
+                    <div class="capability-card" onclick="showCapability('nlp')">
+                        <div class="capability-icon">🗨️</div>
+                        <div class="capability-title">Natural Language</div>
+                        <div class="capability-desc">Advanced understanding and generation</div>
+                    </div>
+                    <div class="capability-card" onclick="showCapability('code')">
+                        <div class="capability-icon">💻</div>
+                        <div class="capability-title">Code Generation</div>
+                        <div class="capability-desc">20+ programming languages</div>
+                    </div>
+                    <div class="capability-card" onclick="showCapability('reasoning')">
+                        <div class="capability-icon">🔍</div>
+                        <div class="capability-title">Logical Reasoning</div>
+                        <div class="capability-desc">Complex problem solving</div>
+                    </div>
+                    <div class="capability-card" onclick="showCapability('creative')">
+                        <div class="capability-icon">🎨</div>
+                        <div class="capability-title">Creative Output</div>
+                        <div class="capability-desc">Art, music, and storytelling</div>
+                    </div>
+                    <div class="capability-card" onclick="showCapability('knowledge')">
+                        <div class="capability-icon">📚</div>
+                        <div class="capability-title">Knowledge Base</div>
+                        <div class="capability-desc">Updated to Q3 2023</div>
+                    </div>
+                    <div class="capability-card" onclick="showCapability('learning')">
+                        <div class="capability-icon">📈</div>
+                        <div class="capability-title">Adaptive Learning</div>
+                        <div class="capability-desc">Improves with interaction</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="chat-header">
+                    <div class="chat-title">Neural Conversation Interface</div>
+                    <div class="chat-actions">
+                        <button class="chat-btn" title="New Chat" id="new-chat-btn">🔄</button>
+                        <button class="chat-btn" title="Voice Input" id="voice-btn">🎤</button>
+                        <button class="chat-btn" title="Settings" id="chat-settings-btn">⚙️</button>
+                    </div>
+                </div>
+                
+                <div class="chat-container" id="chat-container">
+                    <div class="message ai-message" style="animation-delay: 0.1s;">
+                        <div class="message-content">
+                            Hello! I'm Robin NeuroGen, your advanced AI assistant. I can help with complex problem solving, code generation, creative tasks, and much more. How can I assist you today?
+                        </div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                    
+                    <div class="message ai-message" style="animation-delay: 0.3s;">
+                        <div class="message-content">
+                            Here are some things you can ask me:
+                            <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                                <li>Explain quantum computing concepts</li>
+                                <li>Generate Python code for machine learning</li>
+                                <li>Help with creative writing or brainstorming</li>
+                                <li>Solve complex math problems</li>
+                            </ul>
+                        </div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                    
+                    <div id="typing-indicator" class="typing-indicator" style="display: none;">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+                
+                <div class="input-area">
+                    <div class="input-container">
+                        <input type="text" class="user-input" id="user-input" placeholder="Message NeuroGen..." autocomplete="off">
+                        <div class="input-actions">
+                            <button type="button" class="input-btn" id="attach-btn" title="Attach file">📎</button>
+                            <button class="input-btn" id="emoji-btn" title="Emoji">😊</button>
+                        </div>
+                    </div>
+                    <button class="send-btn" id="send-btn">
+                        <span>Send</span>
+                        <span>🚀</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Advanced AI Assistant JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const splashScreen = document.getElementById('splash-screen');
+            const mainContainer = document.getElementById('main-container');
+            const chatContainer = document.getElementById('chat-container');
+            const userInput = document.getElementById('user-input');
+            const sendBtn = document.getElementById('send-btn');
+            const voiceBtn = document.getElementById('voice-btn');
+            const newChatBtn = document.getElementById('new-chat-btn');
+            const settingsBtn = document.getElementById('settings-btn');
+            const chatSettingsBtn = document.getElementById('chat-settings-btn');
+            const closeSettingsBtn = document.getElementById('close-settings');
+            const settingsPanel = document.getElementById('settings-panel');
+            const overlay = document.getElementById('overlay');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            const emojiBtn = document.getElementById('emoji-btn');
+            const attachBtn = document.getElementById('attach-btn');
+            const typingIndicator = document.getElementById('typing-indicator');
+            const particlesContainer = document.getElementById('particles');
+            
+            // App state
+            let chatHistory = [];
+            let isListening = false;
+            let currentChatId = Date.now();
+            
+            // Initialize the app
+            function initApp() {
+                // Simulate loading process
+                setTimeout(() => {
+                    splashScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        splashScreen.style.display = 'none';
+                        mainContainer.style.opacity = '1';
+                        
+                        // Initialize features
+                        createParticles();
+                        createNeuralActivity();
+                        loadChatHistory();
+                        
+                        // Show welcome message
+                        setTimeout(() => {
+                            addMessage("Try asking me to explain complex concepts, generate code, or help with creative projects!", 'ai');
+                        }, 1000);
+                    }, 800);
+                }, 2500);
+            }
+            
+            // Speech Recognition
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            let recognition;
+            
+            if (SpeechRecognition) {
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.maxAlternatives = 1;
+                
+                voiceBtn.addEventListener('click', toggleVoiceRecognition);
+            } else {
+                voiceBtn.style.display = 'none';
+            }
+            
+            // Event Listeners
+            sendBtn.addEventListener('click', sendMessage);
+            userInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            newChatBtn.addEventListener('click', startNewChat);
+            settingsBtn.addEventListener('click', openSettings);
+            chatSettingsBtn.addEventListener('click', openSettings);
+            closeSettingsBtn.addEventListener('click', closeSettings);
+            overlay.addEventListener('click', closeSettings);
+            
+            emojiBtn.addEventListener('click', function() {
+                showToast('Emoji picker coming in next update!');
+            });
+            
+            attachBtn.addEventListener('click', function() {
+                showToast('File attachment feature coming soon!');
+            });
+            
+            // Theme selection
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.theme-option').forEach(opt => {
+                        opt.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // In a real app, this would change the CSS variables
+                    showToast('Theme changed successfully!');
+                });
+            });
+            
+            // Create special effect when clicking
+            document.addEventListener('click', function(e) {
+                if (e.target.tagName === 'BUTTON' || e.target.closest('button')) {
+                    createClickEffect(e);
+                }
+            });
+            // Initialize the app
+            initApp();
+            
+            // Functions
+            function sendMessage() {
+                const message = userInput.value.trim();
+                if (message === '') return;
+                
+                // Add user message to chat
+                addMessage(message, 'user');
+                userInput.value = '';
+                
+                // Save to chat history
+                chatHistory.push({
+                    id: Date.now(),
+                    type: 'user',
+                    content: message,
+                    timestamp: new Date()
+                });
+                
+                saveChatHistory();
+                
+                // Show typing indicator
+                typingIndicator.style.display = 'inline-flex';
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+                
+                // Simulate AI processing
+                setTimeout(() => {
+                    typingIndicator.style.display = 'none';
+                    generateAIResponse(message);
+                }, 1000 + Math.random() * 2000);
+            }
+            
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message', sender + '-message');
+                
+                // Apply random delay for animation
+                const delay = Math.random() * 0.5;
+                messageDiv.style.animationDelay = delay + 's';
+                
+                const messageContent = document.createElement('div');
+                messageContent.classList.add('message-content');
+                
+                // Check if message contains code blocks
+                if (text.includes('```')) {
+                    const parts = text.split('```');
+                    parts.forEach((part, index) => {
+                        if (index % 2 === 1) {
+                            // This is a code block
+                            const codeBlock = document.createElement('div');
+                            codeBlock.classList.add('code-block');
+                            
+                            const codeHeader = document.createElement('div');
+                            codeHeader.classList.add('code-header');
+                            codeHeader.innerHTML = `
+                                <span>Code</span>
+                                <button class="copy-code">Copy</button>
+                            `;
+                            
+                            const codeContent = document.createElement('pre');
+                            codeContent.textContent = part;
+                            
+                            codeBlock.appendChild(codeHeader);
+                            codeBlock.appendChild(codeContent);
+                            messageContent.appendChild(codeBlock);
+                            
+                            // Add click event to copy button
+                            codeBlock.querySelector('.copy-code').addEventListener('click', function() {
+                                navigator.clipboard.writeText(part);
+                                this.textContent = 'Copied!';
+                                setTimeout(() => {
+                                    this.textContent = 'Copy';
+                                }, 2000);
+                            });
+                        } else {
+                            // Regular text
+                            if (part.trim() !== '') {
+                                const textNode = document.createTextNode(part);
+                                messageContent.appendChild(textNode);
+                            }
+                        }
+                    });
+                } else {
+                    messageContent.textContent = text;
+                }
+                
+                const timeDiv = document.createElement('div');
+                timeDiv.classList.add('message-time');
+                timeDiv.textContent = getCurrentTime();
+                
+                messageDiv.appendChild(messageContent);
+                messageDiv.appendChild(timeDiv);
+                chatContainer.appendChild(messageDiv);
+                
+                // Scroll to bottom
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+            
+            function generateAIResponse(userMessage) {
+                let response;
+                const lowerMsg = userMessage.toLowerCase();
+                
+                // Check for greetings
+                if (lowerMsg.includes('hello') || lowerMsg.includes('hi') || lowerMsg.includes('hey')) {
+                    response = getRandomResponse(aiResponses.greetings);
+                }
+                // Check for farewell
+                else if (lowerMsg.includes('bye') || lowerMsg.includes('goodbye') || lowerMsg.includes('see you')) {
+                    response = getRandomResponse(aiResponses.farewell);
+                }
+                // Check for gratitude
+                else if (lowerMsg.includes('thank') || lowerMsg.includes('thanks') || lowerMsg.includes('appreciate')) {
+                    response = getRandomResponse(aiResponses.gratitude);
+                }
+                // Check for code requests
+                else if (lowerMsg.includes('code') || lowerMsg.includes('program') || lowerMsg.includes('script')) {
+                    if (lowerMsg.includes('python')) {
+                        response = getRandomResponse(aiResponses.code.python);
+                    } 
+                    else if (lowerMsg.includes('javascript') || lowerMsg.includes('js')) {
+                        response = getRandomResponse(aiResponses.code.javascript);
+                    }
+                    else if (lowerMsg.includes('html') || lowerMsg.includes('css')) {
+                        response = getRandomResponse(aiResponses.code.html);
+                    }
+                    else {
+                        response = aiResponses.code.general;
+                    }
+                }
+                // Check for knowledge requests
+                else if (lowerMsg.includes('what is') || lowerMsg.includes('explain') || lowerMsg.includes('tell me about')) {
+                    if (lowerMsg.includes('ai') || lowerMsg.includes('artificial intelligence')) {
+                        response = aiResponses.knowledge.science.physics;
+                    }
+                    else if (lowerMsg.includes('machine learning') || lowerMsg.includes('ml')) {
+                        response = aiResponses.knowledge.technology.ai;
+                    }
+                    else if (lowerMsg.includes('neural') || lowerMsg.includes('neuron')) {
+                        response = "Neural networks are computing systems inspired by the biological neural networks that constitute animal brains. They learn to perform tasks by considering examples, generally without being programmed with task-specific rules.";
+                    }
+                    else {
+                        response = "I can explain complex concepts. Could you be more specific about what you'd like me to explain?";
+                    }
+                }
+                // Check for creative requests
+                else if (lowerMsg.includes('idea') || lowerMsg.includes('creative') || lowerMsg.includes('story')) {
+                    response = getRandomResponse(aiResponses.creative);
+                }
+                // Check for calculations
+                else if (lowerMsg.includes('calculate') || lowerMsg.includes('math') || lowerMsg.includes('equation')) {
+                    if (lowerMsg.includes('area')) {
+                        response = aiResponses.calculations.area;
+                    }
+                    else if (lowerMsg.includes('volume')) {
+                        response = aiResponses.calculations.volume;
+                    }
+                    else {
+                        response = "I can help with mathematical calculations. Please specify what you'd like me to calculate.";
+                    }
+                }
+                // Check for jokes
+                else if (lowerMsg.includes('joke') || lowerMsg.includes('funny') || lowerMsg.includes('laugh')) {
+                    response = getRandomResponse(aiResponses.jokes);
+                }
+                // Default response
+                else {
+                    response = getRandomResponse(aiResponses.default);
+                }
+                
+                addMessage(response, 'ai');
+                
+                // Save to chat history
+                chatHistory.push({
+                    id: Date.now(),
+                    type: 'ai',
+                    content: response,
+                    timestamp: new Date()
+                });
+                
+                saveChatHistory();
+                
+                // Sometimes add a knowledge graph visualization
+                if (Math.random() > 0.7 && response.length > 100) {
+                    setTimeout(() => {
+                        addKnowledgeGraph();
+                    }, 500);
+                }
+            }
+            
+            function getRandomResponse(responses) {
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            
+            function getCurrentTime() {
+                const now = new Date();
+                return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+            
+            function toggleVoiceRecognition() {
+                if (!recognition) {
+                    showToast('Speech recognition not supported in your browser');
+                    return;
+                }
+                
+                if (isListening) {
+                    recognition.stop();
+                    voiceBtn.classList.remove('recording');
+                    voiceBtn.innerHTML = '🎤';
+                    isListening = false;
+                } else {
+                    recognition.start();
+                    voiceBtn.classList.add('recording');
+                    voiceBtn.innerHTML = '🔴';
+                    isListening = true;
+                    
+                    showToast('Listening... Speak now');
+                }
+            }
+            
+            if (recognition) {
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    userInput.value = transcript;
+                    voiceBtn.classList.remove('recording');
+                    voiceBtn.innerHTML = '🎤';
+                    isListening = false;
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error', event.error);
+                    voiceBtn.classList.remove('recording');
+                    voiceBtn.innerHTML = '🎤';
+                    isListening = false;
+                    
+                    showToast('Error with speech recognition: ' + event.error);
+                };
+            }
+            
+            function createParticles() {
+                const particleCount = Math.floor(window.innerWidth / 10);
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    
+                    // Random properties
+                    const size = Math.random() * 3 + 1;
+                    const posX = Math.random() * window.innerWidth;
+                    const delay = Math.random() * 20;
+                    const duration = Math.random() * 20 + 10;
+                    const opacity = Math.random() * 0.5 + 0.1;
+                    
+                    // Apply styles
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.style.left = `${posX}px`;
+                    particle.style.top = `${window.innerHeight}px`;
+                    particle.style.animationDelay = `${delay}s`;
+                    particle.style.animationDuration = `${duration}s`;
+                    particle.style.opacity = opacity;
+                    
+                    // Random color
+                    const colors = ['#8A2BE2', '#00F5FF', '#FF10F0', '#00FF9D'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.backgroundColor = color;
+                    
+                    particlesContainer.appendChild(particle);
+                }
+            }
+            
+            function createNeuralActivity() {
+                const neuralActivity = document.querySelector('.neural-activity');
+                
+                // Create neural nodes
+                for (let i = 0; i < 15; i++) {
+                    const node = document.createElement('div');
+                    node.classList.add('neural-node');
+                    
+                    // Random position
+                    const left = Math.random() * 100;
+                    const top = Math.random() * 100;
+                    
+                    // Random animation delay
+                    const delay = Math.random() * 5;
+                    
+                    node.style.left = `${left}%`;
+                    node.style.top = `${top}%`;
+                    node.style.animationDelay = `${delay}s`;
+                    
+                    neuralActivity.appendChild(node);
+                }
+            }
+            
+            function addKnowledgeGraph() {
+                const graphContainer = document.createElement('div');
+                graphContainer.classList.add('knowledge-graph');
+                
+                // Sample knowledge graph data
+                const knowledgeGraph = {
+                    nodes: [
+                        { id: 1, name: "AI", x: 50, y: 50 },
+                        { id: 2, name: "Machine Learning", x: 30, y: 80 },
+                        { id: 3, name: "Neural Networks", x: 70, y: 80 },
+                        { id: 4, name: "Natural Language", x: 20, y: 110 },
+                        { id: 5, name: "Computer Vision", x: 50, y: 110 },
+                        { id: 6, name: "Robotics", x: 80, y: 110 }
+                    ],
+                    connections: [
+                        { from: 1, to: 2 },
+                        { from: 1, to: 3 },
+                        { from: 2, to: 4 },
+                        { from: 2, to: 5 },
+                        { from: 3, to: 4 },
+                        { from: 3, to: 6 }
+                    ]
+                };
+                
+                // Add nodes
+                knowledgeGraph.nodes.forEach(node => {
+                    const nodeElement = document.createElement('div');
+                    nodeElement.classList.add('graph-node');
+                    nodeElement.style.left = `${node.x}%`;
+                    nodeElement.style.top = `${node.y}px`;
+                    nodeElement.setAttribute('title', node.name);
+                    
+                    // Random animation delay
+                    const delay = Math.random() * 3;
+                    nodeElement.style.animationDelay = `${delay}s`;
+                    
+                    graphContainer.appendChild(nodeElement);
+                });
+                
+                // Add connections
+                knowledgeGraph.connections.forEach(conn => {
+                    const fromNode = knowledgeGraph.nodes.find(n => n.id === conn.from);
+                    const toNode = knowledgeGraph.nodes.find(n => n.id === conn.to);
+                    
+                    if (fromNode && toNode) {
+                        const x1 = fromNode.x * graphContainer.offsetWidth / 100;
+                        const y1 = fromNode.y;
+                        const x2 = toNode.x * graphContainer.offsetWidth / 100;
+                        const y2 = toNode.y;
+                        
+                        const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+                        const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+                        
+                        const connection = document.createElement('div');
+                        connection.classList.add('graph-connection');
+                        connection.style.width = `${length}px`;
+                        connection.style.height = '1px';
+                        connection.style.left = `${x1}px`;
+                        connection.style.top = `${y1}px`;
+                        connection.style.transform = `rotate(${angle}deg)`;
+                        
+                        graphContainer.appendChild(connection);
+                    }
+                });
+                
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message', 'ai-message');
+                
+                const messageContent = document.createElement('div');
+                messageContent.classList.add('message-content');
+                messageContent.textContent = "Here's a visualization of how this concept connects to other knowledge areas:";
+                
+                messageDiv.appendChild(messageContent);
+                messageDiv.appendChild(graphContainer);
+                
+                const timeDiv = document.createElement('div');
+                timeDiv.classList.add('message-time');
+                timeDiv.textContent = getCurrentTime();
+                
+                messageDiv.appendChild(timeDiv);
+                chatContainer.appendChild(messageDiv);
+                
+                // Scroll to bottom
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+            
+            function showCapability(capability) {
+                let response;
+                
+                switch(capability) {
+                    case 'nlp':
+                        response = "My Natural Language Processing capabilities allow me to understand and generate human-like text. I can analyze sentiment, extract meaning, and engage in fluid conversations.";
+                        break;
+                    case 'code':
+                        response = "I can generate, explain, and debug code in over 20 programming languages including Python, JavaScript, Java, C++, and more. I understand programming concepts, algorithms, and best practices.";
+                        break;
+                    case 'reasoning':
+                        response = "My logical reasoning capabilities enable me to solve complex problems, perform mathematical calculations, and analyze systems with precision and accuracy.";
+                        break;
+                    case 'creative':
+                        response = "I can generate creative content including stories, poetry, art concepts, and innovative ideas. My creative outputs are designed to inspire and assist with your projects.";
+                        break;
+                    case 'knowledge':
+                        response = "My knowledge base includes information up to Q3 2023 across science, technology, history, arts, and more. I can provide explanations, summaries, and detailed information on countless topics.";
+                        break;
+                    case 'learning':
+                        response = "While my core knowledge is fixed, my adaptive learning capabilities allow me to better understand your preferences and communication style over time, providing more personalized responses.";
+                        break;
+                    default:
+                        response = "This capability is part of my core functionality. How would you like to use it?";
+                }
+                
+                addMessage(response, 'ai');
+            }
+            
+            function createClickEffect(e) {
+                const effect = document.createElement('div');
+                effect.classList.add('special-effect');
+                // Create a circle element
+                const circle = document.createElement('div');
+                circle.style.width = '20px';
+                circle.style.height = '20px';
+                circle.style.borderRadius = '50%';
+                circle.style.background = 'radial-gradient(circle, rgba(138,43,226,0.8) 0%, rgba(138,43,226,0) 70%)';
+                circle.style.position = 'absolute';
+                circle.style.left = (e.clientX - 10) + 'px';
+                circle.style.top = (e.clientY - 10) + 'px';
+                circle.style.pointerEvents = 'none';
+                
+                effect.appendChild(circle);
+                document.body.appendChild(effect);
+                
+                // Add particles
+                for (let i = 0; i < 5; i++) {
+                    const particle = document.createElement('div');
+                    particle.style.width = '4px';
+                    particle.style.height = '4px';
+                    particle.style.borderRadius = '50%';
+                    particle.style.background = `hsl(${Math.random() * 60 + 270}, 100%, 70%)`;
+                    particle.style.position = 'absolute';
+                    particle.style.left = e.clientX + 'px';
+                    particle.style.top = e.clientY + 'px';
+                    particle.style.pointerEvents = 'none';
+                    
+                    // Random direction
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 30 + 20;
+                    
+                    // Animate
+                    particle.animate([
+                        { 
+                            transform: 'translate(0, 0) scale(1)',
+                            opacity: 1
+                        },
+                        { 
+                            transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(0)`,
+                            opacity: 0
+                        }
+                    ], {
+                        duration: 500 + Math.random() * 500,
+                        easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)'
+                    });
+                    
+                    effect.appendChild(particle);
+                }
+                
+                // Remove after animation
+                setTimeout(() => {
+                    effect.remove();
+                }, 1000);
+            }
+            
+            function startNewChat() {
+                if (chatContainer.children.length > 5) { // Only confirm if there are messages
+                    if (confirm('Start a new chat? Your current chat will be saved.')) {
+                        chatContainer.innerHTML = `
+                            <div class="message ai-message" style="animation-delay: 0.1s;">
+                                <div class="message-content">
+                                    Hello! I'm Robin NeuroGen, your advanced AI assistant. How can I help you today?
+                                </div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                        `;
+                        
+                        currentChatId = Date.now();
+                        chatHistory = [];
+                        
+                        showToast('New chat started');
+                    }
+                } else {
+                    chatContainer.innerHTML = `
+                        <div class="message ai-message" style="animation-delay: 0.1s;">
+                            <div class="message-content">
+                                Hello! I'm Robin NeuroGen, your advanced AI assistant. How can I help you today?
+                            </div>
+                            <div class="message-time">Just now</div>
+                        </div>
+                    `;
+                    
+                    currentChatId = Date.now();
+                    chatHistory = [];
+                }
+            }
+            
+            function openSettings() {
+                settingsPanel.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function closeSettings() {
+                settingsPanel.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                
+                showToast('Settings saved successfully');
+            }
+            
+            function showToast(message) {
+                toastMessage.textContent = message;
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+            
+            function saveChatHistory() {
+                const chatData = {
+                    id: currentChatId,
+                    timestamp: new Date(),
+                    messages: chatHistory
+                };
+                
+                localStorage.setItem(`chat_${currentChatId}`, JSON.stringify(chatData));
+            }
+            
+            function loadChatHistory() {
+                // This would load previous chats from localStorage
+                // For simplicity, we're not implementing the full chat history feature
+            }
+            
+            // AI Responses database
+            const aiResponses = {
+                greetings: [
+                    "Hello! How can I assist you today?",
+                    "Hi there! What would you like to explore?",
+                    "Greetings! I'm ready to help with your queries."
+                ],
+                farewell: [
+                    "Goodbye! Feel free to return if you have more questions.",
+                    "See you later! I'm here whenever you need assistance.",
+                    "Farewell! Don't hesitate to ask if you need more help."
+                ],
+                gratitude: [
+                    "You're welcome! Happy to help.",
+                    "My pleasure! Let me know if you need anything else.",
+                    "Glad I could assist you!"
+                ],
+                code: {
+                    python: [
+                        "Here's a Python solution:\n```python\ndef example():\n    print('Hello World')\n```",
+                        "Python code example:\n```python\n# Calculate factorial\ndef fact(n):\n    return 1 if n == 0 else n * fact(n-1)\n```"
+                    ],
+                    javascript: [
+                        "JavaScript example:\n```javascript\nfunction greet(name) {\n  return `Hello ${name}!`;\n}\n```",
+                        "Here's a React component:\n```javascript\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return (\n    <button onClick={() => setCount(c => c+1)}>\n      Clicked {count} times\n    </button>\n  );\n}\n```"
+                    ],
+                    html: [
+                        "HTML structure:\n```html\n<!DOCTYPE html>\n<html>\n<head>\n  <title>Page Title</title>\n</head>\n<body>\n  <h1>My Heading</h1>\n</body>\n</html>\n```"
+                    ],
+                    general: "I can generate code in multiple languages. Please specify which language you'd like me to use."
+                },
+                knowledge: {
+                    science: {
+                        physics: "Physics is the natural science that studies matter, motion, and energy.",
+                        chemistry: "Chemistry is the study of substances and how they interact."
+                    },
+                    technology: {
+                        ai: "Artificial intelligence is the simulation of human intelligence by machines.",
+                        blockchain: "Blockchain is a decentralized digital ledger technology."
+                    }
+                },
+                calculations: {
+                    area: "The area of a rectangle is length × width. For a circle, it's πr².",
+                    volume: "The volume of a cube is side³. For a sphere, it's (4/3)πr³."
+                },
+                jokes: [
+                    "Why don't scientists trust atoms? Because they make up everything!",
+                    "Why did the computer go to therapy? It had too many bytes of emotional baggage!"
+                ],
+                creative: [
+                    "Here's a creative idea for your project: Develop an AI-powered personal assistant that can help with daily tasks and learning.",
+                    "How about this story concept: A future where humans and AI coexist peacefully, working together to solve global challenges.",
+                    "Creative suggestion: Create interactive art that responds to user emotions using AI sentiment analysis."
+                ],
+                default: [
+                    "I'm analyzing your request...",
+                    "Let me process that for a moment...",
+                    "Consulting my knowledge base..."
+                ]
+            };
+        });
+    </script>
+</body>
+</html>
+  
